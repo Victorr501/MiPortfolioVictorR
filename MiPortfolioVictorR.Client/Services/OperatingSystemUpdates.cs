@@ -23,6 +23,14 @@ namespace MiPortfolioVictorR.Client.Services
                 Description = "Construir un sistema operativo desde cero es como escalar el Everest. Tras investigar cómo abordar la implementación, vi que necesitaba asentar muchos conceptos internos y de lenguaje. Por eso, he decidido centrarme primero en aprender C y Ensamblador, además de estudiar 'Sistemas Operativos Modernos' (3.ª ed.) de Andrew S. Tanenbaum.",
                 DescriptionEn = "Building an OS from scratch feels like climbing Mount Everest. After researching how to implement the project, I realized I needed a stronger foundation in low-level internals and systems languages. Because of that, I decided to focus on learning C and Assembly while studying Andrew S. Tanenbaum's 'Modern Operating Systems' (3rd Ed.)."
             },
+            new PfcUpdate
+            {
+                Date = new DateOnly(2026, 11, 30),
+                Title = "Creación del entorno de desarrollo",
+                TitleEn = "Create the development environment",
+                Description = "Hoy hemos creado y configurado el entorno de desarrollo para optimizar el flujo de trabajo utilizando WSL2 integrado con Visual Studio Code. Para el toolchain en Ubuntu hemos instalado los paquetes build-essential, nasm, qemu-system-x86, make, gdb y gcc-multilib",
+                DescriptionEn = "Today we set up and configured the development environment to streamline the workflow using WSL2 integrated with Visual Studio Code. For the Ubuntu toolchain, we installed build-essential, nasm, qemu-system-x86, make, gdb, and gcc-multilib."
+            },
 
         ];
     }
