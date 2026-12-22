@@ -43,7 +43,7 @@
                 <details class="university-year" open="@(year.Key == 1)">
                     <summary class="university-year__title">
                         <span>@GetYearLabel(year.Key) <span class="university-year__count">(@year.Count())</span></span>
-                        <svg class="university-year__arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                        <ArrowIcon Direction="chevron-down" Class="university-year__arrow" />
                     </summary>
                     <div class="university-year__content">
                     <div class="university-list">
@@ -116,7 +116,7 @@
         @foreach (var platform in EducationService.GetCourses().Select(c => c.Platform).Distinct())
         {
             var allCourses = EducationService.GetCourses().Where(c => c.Platform == platform).ToList();
-            var pageSize = 5;
+            var pageSize = 6;
             var totalPages = (int)Math.Ceiling(allCourses.Count / (double)pageSize);
             var currentPage = GetPage(platform);
             var paged = allCourses.Skip((currentPage - 1) * pageSize).Take(pageSize).ToList();
@@ -126,29 +126,49 @@
                 <div class="courses-list">
                     @foreach (var course in paged)
                     {
-                        <div class="course-item">
-                            <div class="course-item__left">
-                                <span class="course-item__name">@LangService.Get(course.Name, course.NameEn)</span>
-                                @if (course.Date is { } date)
-                                {
-                                    <time class="course-item__date" datetime="@date.ToString("yyyy-MM-dd")">@LangService.Get("Fecha", "Date"): @date.ToString("dd/MM/yyyy")</time>
-                                }
-                                @if (!string.IsNullOrEmpty(course.CertificateCode))
-                                {
-                                    <span class="course-item__code">@course.CertificateCode</span>
-                                }
-                            </div>
-                            @if (!string.IsNullOrEmpty(course.Url))
+                        var image = EducationService.GetCertificateImage(course);
+                        var imageOpen = image is not null && _openCertificateImages.Contains(image);
+                        <article class="course-item @(image is not null ? "course-item--image" : "") @(imageOpen ? "course-item--open" : "")">
+                            @if (image is not null)
                             {
-                                <a href="@course.Url" target="_blank" rel="noopener noreferrer" class="course-item__link">
-                                    @LangService.Get("Ver certificado →", "View certificate →")
-                                </a>
+                                <div class="course-item__image" aria-hidden="true">
+                                    <img src="@image" alt="" loading="lazy" />
+                                </div>
                             }
-                        </div>
+                            <div class="course-item__face">
+                                <div class="course-item__platform">@platform <ArrowIcon Direction="up-right" /></div>
+                                <div class="course-item__left">
+                                    <h4 class="course-item__name">@LangService.Get(course.Name, course.NameEn)</h4>
+                                    @if (course.Date is { } date)
+                                    {
+                                        <time class="course-item__date" datetime="@date.ToString("yyyy-MM-dd")">@LangService.Get("Fecha", "Date"): @date.ToString("dd/MM/yyyy")</time>
+                                    }
+                                    @if (!string.IsNullOrEmpty(course.CertificateCode))
+                                    {
+                                        <span class="course-item__code">@course.CertificateCode</span>
+                                    }
+                                </div>
+                                <div class="course-item__actions">
+                                @if (!string.IsNullOrEmpty(course.Url))
+                                {
+                                    <a href="@course.Url" target="_blank" rel="noopener noreferrer" class="course-item__link">
+                                        @LangService.Get("Ver certificado", "View certificate") <ArrowIcon Direction="up-right" />
+                                    </a>
+                                }
+                                @if (image is not null)
+                                {
+                                    <button type="button" class="course-item__toggle" aria-expanded="@(imageOpen ? "true" : "false")" aria-label="@LangService.Get($"{(imageOpen ? "Ocultar" : "Mostrar")} imagen de {course.Name}", $"{(imageOpen ? "Hide" : "Show")} image of {course.NameEn ?? course.Name}")" @onclick="() => ToggleCertificateImage(image)">
+                                        @(imageOpen ? LangService.Get("Ocultar imagen", "Hide image") : LangService.Get("Ver imagen", "Show image")) <ArrowIcon Direction="@(imageOpen ? "down" : "up")" />
+                                    </button>
+                                    <a class="course-item__enlarge" href="@image" target="_blank" rel="noopener noreferrer" aria-label="@LangService.Get($"Ampliar imagen de {course.Name}", $"Enlarge image of {course.NameEn ?? course.Name}")">@LangService.Get("Ampliar", "Enlarge") <ArrowIcon Direction="up-right" /></a>
+                                }
+                                </div>
+                            </div>
+                        </article>
                     }
                 </div>
 
-                @* ── PAGINACIÓN (solo si hay más de 5) ── *@
+                @* ── PAGINACIÓN (solo si hay más de 6) ── *@
                 @if (totalPages > 1)
                 {
                     var capturedPlatform = platform;
@@ -157,10 +177,10 @@
                         {
                             var pageNum = p;
                             var isActive = pageNum == currentPage;
-                            <span class="pagination__btn @(isActive ? "pagination__btn--active" : "")"
-                                  @onclick="() => SetPage(capturedPlatform, pageNum)">
-                                @pageNum
-                            </span>
+                                <button type="button" class="pagination__btn @(isActive ? "pagination__btn--active" : "")"
+                                      aria-label="@LangService.Get($"Página {pageNum}", $"Page {pageNum}")" aria-current="@(isActive ? "page" : null)" @onclick="() => SetPage(capturedPlatform, pageNum)">
+                                    @pageNum
+                                </button>
                         }
                     </div>
                 }
@@ -174,6 +194,12 @@
 @code {
     private readonly Dictionary<string, int> _pages = new();
     private readonly Dictionary<int, int> _subjectPages = new();
+    private readonly HashSet<string> _openCertificateImages = new();
+
+    private void ToggleCertificateImage(string image)
+    {
+        if (!_openCertificateImages.Remove(image)) _openCertificateImages.Add(image);
+    }
 
     private int GetSubjectPage(int year) => _subjectPages.TryGetValue(year, out var page) ? page : 1;
 
@@ -199,8 +225,11 @@
     private int GetPage(string platform) =>
         _pages.TryGetValue(platform, out var p) ? p : 1;
 
-    private void SetPage(string platform, int page) =>
+    private void SetPage(string platform, int page)
+    {
         _pages[platform] = page;
+        _openCertificateImages.Clear();
+    }
 
     protected override void OnInitialized()
     {

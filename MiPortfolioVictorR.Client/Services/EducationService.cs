@@ -5,6 +5,32 @@ namespace MiPortfolioVictorR.Client.Services
 {
     public class EducationService
     {
+        // Certificate codes distinguish courses with the same title but different issues.
+        public string? GetCertificateImage(Course course) => course.CertificateCode switch
+        {
+            "w9SGGG-H9dR" => "images/AzureFundamentals.png",
+            "6eba7a1f-1374-4892-b84b-3dc3fc235042" => "images/AprendeSQL.png",
+            "dkuiobpqxrhd" => "images/Claude_with_google.png",
+            "sokg7x5cq5uk" => "images/ClaudeWithAmazon.png",
+            "dwvj2opty2h6" => "images/Screenshot 2026-12-22 212159.png",
+            "k7o8rpzghmjj" => "images/Screenshot 2026-12-22 212225.png",
+            "crxfjc9mr3zj" => "images/Screenshot 2026-12-22 212258.png",
+            "9no8dksetih2" => "images/Screenshot 2026-12-22 212308.png",
+            "w83645waksha" => "images/Screenshot 2026-12-22 212316.png",
+            "iz88pdhhjtng" => "images/Screenshot 2026-12-22 212326.png",
+            "zkj422fhq4sy" => "images/Screenshot 2026-12-22 212345.png",
+            "47k785wx8dhx" => "images/Screenshot 2026-12-22 212355.png",
+            "od3rmxzceuun" => "images/Screenshot 2026-12-22 212407.png",
+            "y7m6cx8gscu8" => "images/Screenshot 2026-12-22 212420.png",
+            "ghw276ehbf7q" => "images/Screenshot 2026-12-22 212431.png",
+            "9z9oqgo6npae" => "images/Screenshot 2026-12-22 212439.png",
+            "gypqcghet2ao" => "images/Screenshot 2026-12-22 212451.png",
+            "uvqdto95pcud" => "images/Screenshot 2026-12-22 212508.png",
+            "1064f2fa6f39ef2466efb2d5fcbf62e7" => "images/Screenshot 2026-12-22 213026.png",
+            "daad85c29cf37c53472c9a6efb62ad27" => "images/Screenshot 2026-12-22 213036.png",
+            _ => null
+        };
+
         public List<Education> GetEducation() => [
             new Education
             {
@@ -73,8 +99,8 @@ namespace MiPortfolioVictorR.Client.Services
             new Course { Name = "Curso de Iniciación al Desarrollo con IA. Versión 4",              NameEn = "Introduction to AI Development Course",                       Platform = "Big School",  Url= "archivos/BigData_Desarrollo_Con_IA_Version4.pdf"},
 
             // Anthropic
-            new Course { Name = "Claude Code in Action", Date = new DateOnly(2026, 12, 22), CertificateCode = "1064f2fa6f39ef2466efb2d5fcbf62e7", Platform = "Anthropic", Url = "archivos/claude-academy-badge-claude-code-in-action.pdf" },
-            new Course { Name = "Certificate of completion: Claude Code 101", Date = new DateOnly(2026, 12, 22), CertificateCode = "daad85c29cf37c53472c9a6efb62ad27", Platform = "Anthropic", Url = "archivos/claude-academy-badge-claude-code-101.pdf" },
+            new Course { Name = "Claude Code in Action", Date = new DateOnly(2026, 12, 22), CertificateCode = "1064f2fa6f39ef2466efb2d5fcbf62e7", Platform = "Anthropic", Url = "https://academy.claude.com/verify/1064f2fa6f39ef2466efb2d5fcbf62e7" },
+            new Course { Name = "Certificate of completion: Claude Code 101", Date = new DateOnly(2026, 12, 22), CertificateCode = "daad85c29cf37c53472c9a6efb62ad27", Platform = "Anthropic", Url = "https://academy.claude.com/verify/daad85c29cf37c53472c9a6efb62ad27" },
             new Course { Name = "Claude with Google Cloud's Vertex AI",                    Platform = "Anthropic", CertificateCode = "dkuiobpqxrhd", Url= "https://verify.skilljar.com/c/dkuiobpqxrhd" },
             new Course { Name = "Claude in Amazon Bedrock",                                Platform = "Anthropic", CertificateCode = "sokg7x5cq5uk", Url= "https://verify.skilljar.com/c/sokg7x5cq5uk" },
             new Course { Name = "Building with the Claude API",                            Platform = "Anthropic", CertificateCode = "dwvj2opty2h6", Url= "https://verify.skilljar.com/c/dwvj2opty2h6" },
@@ -91,7 +117,7 @@ namespace MiPortfolioVictorR.Client.Services
             new Course { Name = "Claude Code in Action", Date = new DateOnly(2026, 4, 23), Platform = "Anthropic", CertificateCode = "9z9oqgo6npae", Url= "https://verify.skilljar.com/c/9z9oqgo6npae" },
             new Course { Name = "Certificate of completion: Introduction to Claude Cowork", Platform = "Anthropic", CertificateCode = "gypqcghet2ao", Url= "https://verify.skilljar.com/c/gypqcghet2ao" },
             new Course { Name = "Certificate of completion: Claude code 101", Date = new DateOnly(2026, 4, 23), Platform = "Anthropic", CertificateCode = "uvqdto95pcud", Url= "https://verify.skilljar.com/c/uvqdto95pcud" },
-            new Course { Name = "Certificate of completion: Claude 101",                   Platform = "Anthropic", CertificateCode = "e5y2kpn3teyi", Url= "https://verify.skilljar.com/c/uvqdto95pcud" },
+            new Course { Name = "Certificate of completion: Claude 101",                   Platform = "Anthropic", CertificateCode = "e5y2kpn3teyi", Url= "https://verify.skilljar.com/c/e5y2kpn3teyi" },
 
             // Midudev
             new Course { Name = "Aprende SQL - Curso completo", Platform = "midudev", CertificateCode = "6eba7a1f-1374-4892-b84b-3dc3fc235042", Url = "https://certificados.midudev.com/6eba7a1f-1374-4892-b84b-3dc3fc235042.pdf"},

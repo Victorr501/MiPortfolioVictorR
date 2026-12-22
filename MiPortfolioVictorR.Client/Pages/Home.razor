@@ -8,74 +8,46 @@
 
 <PageTitle>Víctor Rubín Rubio — @LangService.Get("Desarrollador", "Developer")</PageTitle>
 
-<div class="page-container">
+<div class="page-container home-page">
     @* ── HERO ── *@
-    <section class="hero">
-        <div class="hero__left">
-            <span class="hero__tag">@LangService.Get("Desarrollador Backend y Sistemas", "Backend and Systems Developer")</span>
-            <h1 class="hero__name">
-                Víctor <span class="hero__name--accent">Rubín Rubio</span>
-            </h1>
-            <p class="hero__bio">
-                @LangService.Get(
-                    "Desarrollador de Software e Ingeniero Informático en formación con experiencia profesional en entornos empresariales (.NET, Blazor y APIs REST). Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM) y Técnico en Sistemas (SMR), especializado en desarrollo backend con Java y Python, y en programación de sistemas de bajo nivel con C. Certificado en Microsoft Azure (AZ-900), apasionado por el código limpio, la algoritmia y la arquitectura escalable.",
-                    "Software Developer and Computer Engineering student with professional experience in enterprise environments (.NET, Blazor, and REST APIs). Holding higher vocational degrees in Multiplatform Application Development (DAM) and Microcomputer Systems (SMR), I specialize in backend development with Java and Python, as well as low-level systems programming in C. Microsoft Azure certified (AZ-900), passionate about clean code, algorithms, and scalable software architecture."
-                )
-            </p>
-            <div class="hero__btns">
-                <a class="btn-wood-primary" href="@AppRoutes.Projects">@LangService.Get("Ver proyectos", "View projects")</a>
-                <a class="btn-wood-outline" href="@LangService.Get(AppSettings.CvEs, AppSettings.CvEn)" download>@LangService.Get("Descargar CV", "Download CV")</a>
+    <section class="intro-window">
+        <div class="intro-window__bar" aria-hidden="true"><span></span><span></span><span></span><b>+</b></div>
+        <div class="intro-window__content">
+            <p class="intro-window__eyebrow">@LangService.Get("Desarrollo de software · C y Python", "Software development · C and Python") · @DateTime.Now.Year</p>
+            <h1>@LangService.Get("Creo software, sistemas e", "I build software, systems &") <em>@LangService.Get("ideas.", "ideas.")</em></h1>
+            <div class="intro-window__bottom">
+                <a class="intro-window__scroll" href="#proyectos-principales" aria-label="@LangService.Get("Ir a proyectos principales", "Go to main projects")"><ArrowIcon Direction="down" /></a>
+                <p>Víctor Rubín Rubio<br /><span>@LangService.Get("Desarrollador de software y estudiante de Ingeniería Informática, centrado en C y Python.", "Software developer and computer engineering student, focused on C and Python.")</span></p>
             </div>
-            <div class="hero__badges">
-                <span class="badge-wood">Python · FastAPI</span>
-                <span class="badge-wood">Java · Spring Boot</span>
-                <span class="badge-wood">C · @LangService.Get("Sistemas", "Systems")</span>
-            </div>
-        </div>
-        <div class="hero__right">
-            <div class="hero__photo hero__photo--main">
-                <img src="images/IMG_0583.JPEG" alt="Víctor Rubín Rubio" class="hero__photo-img" />
-            </div>
-            <div class="hero__photo hero__photo--sm">
-                <img src="images/Gemini_Generated_Image_7fmcit7fmcit7fmc.png" alt="@LangService.Get("Setup de programación", "Programming setup")" class="hero__photo-img" />
-            </div>
-            <div class="hero__photo hero__photo--sm">
-                <img src="images/Gemini_Generated_Image_9ol3qh9ol3qh9ol3.png" alt="@LangService.Get("Espacio de trabajo", "Workspace")" class="hero__photo-img" />
-            </div>
-        </div>
-    </section>
-
-    @* ── EXPERIENCIA (resumen) ── *@
-    <section class="section">
-        <div class="section__label">@LangService.Get("Trayectoria", "Career")</div>
-        <div class="section__header">
-            <h2 class="section__title">@LangService.Get("Experiencia laboral", "Work Experience")</h2>
-            <a class="section__link" href="@AppRoutes.Experience">@LangService.Get("Ver todo →", "View all →")</a>
-        </div>
-        <div class="timeline">
-            @foreach (var exp in ExperienceService.GetByType(ExperienceType.Developer))
-            {
-                <div class="timeline__item">
-                    <div class="timeline__dot-col">
-                        <div class="timeline__dot"></div>
-                        <div class="timeline__line"></div>
-                    </div>
-                    <div class="timeline__content">
-                        <span class="timeline__period">@exp.Period</span>
-                        <h3 class="timeline__role">@LangService.Get(exp.Role, exp.RoleEn)</h3>
-                        <p class="timeline__company">@exp.Company · @exp.Location</p>
-                        <p class="timeline__desc">@LangService.Get(exp.Descriptions.First(), exp.DescriptionsEn?.FirstOrDefault())</p>
-                    </div>
-                </div>
-            }
         </div>
     </section>
 
     @* ── PROYECTOS GRANDES ── *@
-    <section class="section">
+    <section class="section" id="proyectos-principales">
         <div class="section__label">@LangService.Get("Proyectos destacados", "Featured Projects")</div>
         <h2 class="section__title">@LangService.Get("Proyectos grandes", "Main Projects")</h2>
         <div class="big-projects">
+
+            <div class="big-project-banner">
+                <div class="big-project-banner__content">
+                    <div class="big-project-banner__meta">
+                        <span class="badge-wood">@LangService.Get("Proyecto personal", "Personal project")</span>
+                        <span class="badge-wood">@LangService.Get("En desarrollo", "In development")</span>
+                    </div>
+                    <h3 class="big-project-banner__title">@LangService.Get("Sistema operativo", "Operating system")</h3>
+                    <p class="big-project-banner__desc">@LangService.Get("Un proyecto personal para entender cómo funciona un sistema operativo, construyéndolo desde cero.", "A personal project to understand how an operating system works by building one from scratch.")</p>
+                    <div class="big-project-banner__tags">
+                        <span class="badge-wood">C</span>
+                        <span class="badge-wood">Assembly</span>
+                        <span class="badge-wood">Operating System</span>
+                    </div>
+                </div>
+                <div class="big-project-banner__action">
+                    <a class="btn-wood-primary" href="@AppRoutes.OperatingSystem">@LangService.Get("Ver proyecto", "View project") <ArrowIcon /></a>
+                </div>
+                <span class="big-project-banner__number">01</span>
+                <a class="big-project-banner__image" href="@AppRoutes.OperatingSystem" aria-label="@LangService.Get("Ver proyecto sistema operativo", "View operating system project")"><img src="images/SO.jpeg" alt="@LangService.Get("Imagen conceptual del sistema operativo", "Operating system concept image")" loading="lazy" /></a>
+            </div>
 
             <div class="big-project-banner">
                 <div class="big-project-banner__content">
@@ -94,30 +66,44 @@
                     </div>
                 </div>
                 <div class="big-project-banner__action">
-                    <a class="btn-wood-primary" href="@AppRoutes.Trackify">@LangService.Get("Ver proyecto →", "View project →")</a>
-                </div>
-                <span class="big-project-banner__number">01</span>
-            </div>
-
-            <div class="big-project-banner">
-                <div class="big-project-banner__content">
-                    <div class="big-project-banner__meta">
-                        <span class="badge-wood">@LangService.Get("Proyecto Personal", "Personal Project")</span>
-                    </div>
-                    <h3 class="big-project-banner__title">@LangService.Get("Sistema operativo", "Operating system")</h3>
-                    <p class="big-project-banner__desc">@LangService.Get("Mi proyecto personal mas ambicios de todos el de crear un sistema operativo desde cero", "A personal project about creating an operating system from scratch.")</p>
-                    <div class="big-project-banner__tags">
-                        <span class="badge-wood">C</span>
-                        <span class="badge-wood">Assembly</span>
-                        <span class="badge-wood">Operating System</span>
-                    </div>
-                </div>
-                <div class="big-project-banner__action">
-                    <a class="btn-wood-primary" href="@AppRoutes.OperatingSystem">@LangService.Get("Ver proyecto →", "View project →")</a>
+                    <a class="btn-wood-primary" href="@AppRoutes.Trackify">@LangService.Get("Ver proyecto", "View project") <ArrowIcon /></a>
                 </div>
                 <span class="big-project-banner__number">02</span>
+                <a class="big-project-banner__image" href="@AppRoutes.Trackify" aria-label="@LangService.Get("Ver proyecto Trackify", "View Trackify project")"><img src="images/Proyecto_Trackify.jpeg" alt="@LangService.Get("Imagen conceptual de Trackify", "Trackify concept image")" loading="lazy" /></a>
                 
             </div>
+        </div>
+    </section>
+
+    <section class="section home-about">
+        <div class="home-about__portrait"><img src="images/IMG_0583.JPEG" alt="Víctor Rubín Rubio" loading="lazy" /></div>
+        <div>
+            <div class="section__label">@LangService.Get("Un poco sobre mí", "A little about me")</div>
+            <h2 class="section__title">@LangService.Get("Curiosidad por lo que hay", "Curious about what happens") <em>@LangService.Get("detrás.", "under the hood.")</em></h2>
+            <p>@LangService.Get("Soy desarrollador de software y estudiante de Ingeniería Informática, con especialización en Ingeniería del Software. Actualmente estoy centrado en C y Python, desde el desarrollo backend hasta los sistemas de bajo nivel.", "I'm a software developer and computer engineering student specializing in software engineering. My current focus is C and Python, from backend development to low-level systems.")</p>
+            <div class="hero__btns"><a class="btn-wood-primary" href="@AppRoutes.Experience">@LangService.Get("Mi trayectoria", "My experience") <ArrowIcon /></a><a class="btn-wood-outline" href="@LangService.Get(AppSettings.CvEs, AppSettings.CvEn)" download>@LangService.Get("Descargar CV", "Download CV")</a></div>
+        </div>
+    </section>
+
+    <section class="section home-experience">
+        <div class="section__label">@LangService.Get("Trayectoria", "Career")</div>
+        <div class="section__header">
+            <h2 class="section__title">@LangService.Get("Experiencia laboral", "Work Experience")</h2>
+            <a class="section__link" href="@AppRoutes.Experience">@LangService.Get("Ver todo", "View all") <ArrowIcon /></a>
+        </div>
+        <div class="timeline">
+            @foreach (var exp in ExperienceService.GetByType(ExperienceType.Developer))
+            {
+                <div class="timeline__item">
+                    <div class="timeline__dot-col"><div class="timeline__dot"></div><div class="timeline__line"></div></div>
+                    <div class="timeline__content">
+                        <span class="timeline__period">@exp.Period</span>
+                        <h3 class="timeline__role">@LangService.Get(exp.Role, exp.RoleEn)</h3>
+                        <p class="timeline__company">@exp.Company · @exp.Location</p>
+                        <p class="timeline__desc">@LangService.Get(exp.Descriptions.First(), exp.DescriptionsEn?.FirstOrDefault())</p>
+                    </div>
+                </div>
+            }
         </div>
     </section>
 
@@ -126,7 +112,7 @@
         <div class="section__label">@LangService.Get("Trabajo", "Work")</div>
         <div class="section__header">
             <h2 class="section__title">@LangService.Get("Proyectos destacados", "Featured Projects")</h2>
-            <a class="section__link" href="@AppRoutes.Projects">@LangService.Get("Ver todos →", "View all →")</a>
+            <a class="section__link" href="@AppRoutes.Projects">@LangService.Get("Ver todos", "View all") <ArrowIcon /></a>
         </div>
         <div class="projects-grid">
             @foreach (var project in ProjectService.GetFeatured())
@@ -145,7 +131,7 @@
                         <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer" class="proj__link">GitHub</a>
                         @if (!string.IsNullOrEmpty(project.LiveUrl))
                         {
-                            <a href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" class="proj__link">@LangService.Get("Ver web →", "View site →")</a>
+                            <a href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" class="proj__link">@LangService.Get("Ver web", "View site") <ArrowIcon Direction="up-right" /></a>
                         }
                         @if (!string.IsNullOrEmpty(project.YouTubeUrl))
                         {
@@ -163,7 +149,7 @@
         <div class="section__label">@LangService.Get("Aprendizaje", "Learning")</div>
         <h2 class="section__title">@LangService.Get("Mis repositorios de aprendizaje", "My learning repositories")</h2>
         <div class="projects-grid">
-            @foreach (var (id, icon) in new[] { (26, "python/python-original.svg"), (27, "java/java-original.svg"), (25, "c/c-original.svg") })
+            @foreach (var (id, icon) in new[] { (25, "c/c-original.svg"), (26, "python/python-original.svg"), (27, "java/java-original.svg") })
             {
                 var project = ProjectService.GetById(id);
                 if (project is not null)
@@ -172,7 +158,7 @@
                         <img class="learning-card__icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/@icon" alt="" />
                         <h3 class="proj__title">@project.Title</h3>
                         <p class="proj__desc">@LangService.Get(project.Description, project.DescriptionEn)</p>
-                        <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer" class="proj__link">@LangService.Get("Ver repositorio en GitHub →", "View repository on GitHub →")</a>
+                        <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer" class="proj__link">@LangService.Get("Ver repositorio en GitHub", "View repository on GitHub") <ArrowIcon Direction="up-right" /></a>
                     </article>
                 }
             }
@@ -185,9 +171,13 @@
         <div class="section__header">
             <h2 class="section__title">@LangService.Get("Tecnologías", "Technologies")</h2>
             <div class="skills-controls">
-                <button type="button" class="skills-controls__button" @onclick="PreviousSkillCategory" aria-label="@LangService.Get("Categorías anteriores", "Previous categories")">←</button>
-                <button type="button" class="skills-controls__button" @onclick="NextSkillCategory" aria-label="@LangService.Get("Categorías siguientes", "Next categories")">→</button>
+                <button type="button" class="skills-controls__button" @onclick="PreviousSkillCategory" aria-label="@LangService.Get("Categorías anteriores", "Previous categories")"><ArrowIcon Direction="left" /></button>
+                <button type="button" class="skills-controls__button" @onclick="NextSkillCategory" aria-label="@LangService.Get("Categorías siguientes", "Next categories")"><ArrowIcon /></button>
             </div>
+        </div>
+        <div class="skills-focus" aria-label="@LangService.Get("Lenguajes en los que me centro actualmente", "Languages I currently focus on")">
+            <span class="skills-focus__label">@LangService.Get("Enfoque actual", "Current focus")</span>
+            <span class="skills-focus__language">C</span><span class="skills-focus__language">Python</span>
         </div>
         <div class="skills-grid">
             @foreach (var category in OrderedSkillCategories)
@@ -213,7 +203,7 @@
         <div class="section__label">@LangService.Get("Formación", "Education")</div>
         <div class="section__header">
             <h2 class="section__title">@LangService.Get("Estudios", "Education")</h2>
-            <a class="section__link" href="@AppRoutes.Education">@LangService.Get("Ver cursos →", "View courses →")</a>
+            <a class="section__link" href="@AppRoutes.Education">@LangService.Get("Ver cursos", "View courses") <ArrowIcon /></a>
         </div>
         <div class="edu-list">
             <div class="edu-item">

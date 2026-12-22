@@ -97,6 +97,10 @@ StyleCopReport.xml
 *.pidb
 *.svclog
 *.scc
+*.png
+*.pdf
+*.jpeg
+
 
 # Chutzpah Test files
 _Chutzpah*

@@ -7,23 +7,23 @@
 <header class="navbar">
     <nav class="navbar__inner">
 
-        <a class="navbar__logo" href="@AppRoutes.Home">Víctor Rubín</a>
+        <a class="navbar__logo" href="@AppRoutes.Home">Víctor Rubín <small>@LangService.Get("Desarrollador de software", "Software developer")</small></a>
 
-        <button class="navbar__toggle" @onclick="ToggleMenu" aria-label="Abrir menú">
+        <button type="button" class="navbar__toggle" @onclick="ToggleMenu" aria-label="@LangService.Get(_menuOpen ? "Cerrar menú" : "Abrir menú", _menuOpen ? "Close menu" : "Open menu")" aria-expanded="@_menuOpen" aria-controls="main-navigation">
             <span></span><span></span><span></span>
         </button>
 
-        <ul class="navbar__links @(_menuOpen ? "navbar__links--open" : "")">
-            <li><NavLink href="@AppRoutes.Home" Match="NavLinkMatch.All" ActiveClass="navbar__link--active" class="navbar__link">@LangService.Get("Inicio", "Home")</NavLink></li>
-            <li><NavLink href="@AppRoutes.Experience" ActiveClass="navbar__link--active" class="navbar__link">@LangService.Get("Experiencia", "Experience")</NavLink></li>
-            <li><NavLink href="@AppRoutes.Projects" ActiveClass="navbar__link--active" class="navbar__link">@LangService.Get("Proyectos", "Projects")</NavLink></li>
-            <li><NavLink href="@AppRoutes.Education" ActiveClass="navbar__link--active" class="navbar__link">@LangService.Get("Estudios", "Education")</NavLink></li>
+        <ul id="main-navigation" class="navbar__links @(_menuOpen ? "navbar__links--open" : "")">
+            <li><NavLink href="@AppRoutes.Home" Match="NavLinkMatch.All" ActiveClass="navbar__link--active" class="navbar__link" @onclick="CloseNavigation">@LangService.Get("Inicio", "Home")</NavLink></li>
+            <li><NavLink href="@AppRoutes.Experience" ActiveClass="navbar__link--active" class="navbar__link" @onclick="CloseNavigation">@LangService.Get("Experiencia", "Experience")</NavLink></li>
+            <li><NavLink href="@AppRoutes.Projects" ActiveClass="navbar__link--active" class="navbar__link" @onclick="CloseNavigation">@LangService.Get("Proyectos", "Projects")</NavLink></li>
+            <li><NavLink href="@AppRoutes.Education" ActiveClass="navbar__link--active" class="navbar__link" @onclick="CloseNavigation">@LangService.Get("Estudios", "Education")</NavLink></li>
 
             <li class="navbar__separator" aria-hidden="true"></li>
 
             <li class="navbar__dropdown" @onmouseleave="CloseProjects" @onkeydown="HandleProjectsKey">
                 <button type="button" class="navbar__dropdown-toggle" @onclick="ToggleProjects" aria-expanded="@(_projectsOpen ? "true" : "false")" aria-controls="main-projects-menu">
-                    @LangService.Get("Proyectos grandes", "Main projects") <svg class="navbar__dropdown-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                    @LangService.Get("Proyectos grandes", "Main projects") <ArrowIcon Direction="chevron-down" Class="navbar__dropdown-arrow" />
                 </button>
                 <ul id="main-projects-menu" class="navbar__dropdown-menu @(_projectsOpen ? "navbar__dropdown-menu--open" : "")">
                     <li><NavLink href="@AppRoutes.Trackify" ActiveClass="navbar__dropdown-link--active" class="navbar__dropdown-link" @onclick="CloseNavigation">Trackify</NavLink></li>

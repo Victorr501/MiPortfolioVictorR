@@ -52,6 +52,15 @@
         <p class="proj-page__sub">@LangService.Get("Estos son los resultados de mi aprendizaje, plasmados en cada proyecto. Explóralos, aprende y úsalos si quieres.", "These are the results of my learning, reflected in each project. Explore them, learn from them and use them if you like.")</p>
     </section>
 
+    <section class="section project-highlights" aria-label="@LangService.Get("Proyectos principales", "Main projects")">
+        <div class="section__label">@LangService.Get("Selección", "Selected work")</div>
+        <h2 class="section__title">@LangService.Get("Proyectos principales", "Main projects")</h2>
+        <div class="project-highlights__grid">
+            <a class="project-highlight" href="@AppRoutes.OperatingSystem"><img src="images/SO.jpeg" alt="@LangService.Get("Imagen conceptual del sistema operativo", "Operating system concept image")" /><span>@LangService.Get("Sistema operativo", "Operating system") <b><ArrowIcon Direction="up-right" /></b><small>@LangService.Get("En desarrollo · Un sistema construido desde cero", "In development · A system built from scratch")</small></span></a>
+            <a class="project-highlight" href="@AppRoutes.Trackify"><img src="images/Proyecto_Trackify.jpeg" alt="@LangService.Get("Imagen conceptual de Trackify", "Trackify concept image")" /><span>Trackify <b><ArrowIcon Direction="up-right" /></b><small>@LangService.Get("Aplicación de hábitos · Proyecto final", "Habit tracking app · Final project")</small></span></a>
+        </div>
+    </section>
+
     @* ── FILTROS DE CATEGORÍA ── *@
     <section class="contenedor-filtros">
         <button class="boton-filtro @(string.IsNullOrEmpty(_selectedCategory) ? "boton-filtro--activo" : "")"
@@ -155,7 +164,7 @@
         @if (totalPages > 1)
         {
             <div class="proj-pagination">
-                <button class="proj-pagination__btn" disabled="@(_page == 1)" @onclick="PrevPage">← @LangService.Get("Anterior", "Previous")</button>
+                <button class="proj-pagination__btn" disabled="@(_page == 1)" @onclick="PrevPage"><ArrowIcon Direction="left" /> @LangService.Get("Anterior", "Previous")</button>
                 <div class="proj-pagination__pages">
                     @for (int p = 1; p <= totalPages; p++)
                     {
@@ -163,7 +172,7 @@
                         <button class="proj-pagination__num @(_page == pageNum ? "proj-pagination__num--active" : "")" @onclick="() => GoToPage(pageNum)">@pageNum</button>
                     }
                 </div>
-                <button class="proj-pagination__btn" disabled="@(_page == totalPages)" @onclick="NextPage">@LangService.Get("Siguiente", "Next") →</button>
+                <button class="proj-pagination__btn" disabled="@(_page == totalPages)" @onclick="NextPage">@LangService.Get("Siguiente", "Next") <ArrowIcon /></button>
             </div>
         }
     </section>
