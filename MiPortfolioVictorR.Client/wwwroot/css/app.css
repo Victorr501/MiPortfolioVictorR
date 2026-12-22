@@ -1711,6 +1711,11 @@ a {
     line-height: 1.4;
 }
 
+.course-item__date {
+    color: var(--color-text-muted);
+    font-size: .72rem;
+}
+
 .course-item__code {
     font-size: .72rem;
     color: var(--color-text-muted);

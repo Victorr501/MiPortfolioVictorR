@@ -14,10 +14,10 @@
     <section class="pfc-hero">
         <div class="pfc-hero__meta">
             <span class="badge-wood">@LangService.Get("Proyecto personal", "Personal project")</span>
-            <span class="badge-wood">@LangService.Get("Fase inicial", "Early stage")</span>
+            <span class="badge-wood">@LangService.Get("v0.2 · En desarrollo", "v0.2 · In development")</span>
         </div>
         <h1 class="pfc-hero__title">@LangService.Get("Sistema operativo (OS)", "Operating system (OS)")</h1>
-        <p class="pfc-hero__desc">@LangService.Get("Este proyecto nace de la necesidad de entender realmente como funciona un sistema operativo y llegar a una de las capas mas bajas del desarrollo de aplicaciones", "This project was born out of the need to truly understand how an operating system works under the hood and to dive into one of the lowest layers of software development.")</p>
+        <p class="pfc-hero__desc">@LangService.Get("Este proyecto nace de la necesidad de entender realmente cómo funciona un sistema operativo por dentro y llegar a una de las capas más bajas del desarrollo de software, construyéndolo desde cero en arquitectura x86 de 32 bits (Ensamblador y C freestanding).", "This project was born out of the need to truly understand how an operating system works under the hood and to dive into one of the lowest layers of software development, building it from scratch on 32-bit x86 architecture (Assembly and freestanding C).")</p>
         <div class="pfc-hero__links">
             <a class="btn-wood-primary" href="https://github.com/Victorr501/SistemaOperativo-OS-" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="btn-wood-outline" href="https://github.com/users/Victorr501/projects/3" target="_blank" rel="noopener noreferrer">@LangService.Get("Seguimiento del proyecto", "Project tracking")</a>
@@ -32,23 +32,37 @@
         <div class="pfc-features">
             <div class="pfc-feature">
                 <div class="pfc-feature__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 12h8M12 8v8" /></svg></div>
-                <h3 class="pfc-feature__title">@LangService.Get("Aprender que es y lo que hace un sistema operativo", "Learning what an operating system is and what it does")</h3>
-                <p class="pfc-feature__desc">@LangService.Get("Una de las cosas más importantes para aprender y comprender cómo funciona algo es simplemente montándolo desde cero.", "One of the best ways to truly learn and understand how something works is simply by building it from scratch.")</p>
+                <h3 class="pfc-feature__title">@LangService.Get("Entender qué es y cómo funciona un sistema operativo", "Understanding what an operating system is and how it works")</h3>
+                <p class="pfc-feature__desc">@LangService.Get("Una de las cosas más importantes para aprender y comprender cómo funciona algo es simplemente montándolo desde cero, sin depender de librerías estándar ni de un kernel previo.", "One of the best ways to truly learn and understand how something works is simply by building it from scratch, without relying on standard libraries or an existing kernel.")</p>
             </div>
             <div class="pfc-feature">
                 <div class="pfc-feature__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 12h8M12 8v8" /></svg></div>
-                <h3 class="pfc-feature__title">@LangService.Get("Aprender lenguajes de bajo nivel que trabajan con los sistemas", "Learning low-level languages that interact directly with hardware and operating systems.")</h3>
-                <p class="pfc-feature__desc">@LangService.Get("Para conseguir este objetivo, una cosa que tengo que hacer es aprender lenguajes de bajo nivel como ensamblador y C.", "To achieve this goal, a key step is learning low-level languages such as Assembly and C.")</p>
+                <h3 class="pfc-feature__title">@LangService.Get("Dominar lenguajes de bajo nivel y acceso al hardware", "Mastering low-level languages and direct hardware access")</h3>
+                <p class="pfc-feature__desc">@LangService.Get("Para conseguirlo, trabajo directamente con Ensamblador (NASM) y C (freestanding), gestionando memoria física, GDT, interrupciones y registros del procesador.", "To achieve this, I work directly with Assembly (NASM) and freestanding C, managing physical memory, the GDT, interrupts, and CPU registers.")</p>
             </div>
         </div>
     </section>
 
     <section class="section">
-        <div class="section__label">@LangService.Get("Objetivos futuros", "Future goals")</div>
+        <div class="section__label">@LangService.Get("Arquitectura y entorno", "Architecture & tooling")</div>
+        <h2 class="section__title">@LangService.Get("Stack técnico", "Tech stack")</h2>
+        <div class="pfc-stack">
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">01 · @LangService.Get("Arquitectura", "Architecture")</span><span class="pfc-stack__tech">x86 (32 bits · @LangService.Get("Modo Protegido", "Protected Mode")) · Bare-metal</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">02 · @LangService.Get("Lenguajes", "Languages")</span><span class="pfc-stack__tech">NASM (@LangService.Get("Bootloader y puente", "Bootloader & bridge")) · C freestanding (Kernel)</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">03 · @LangService.Get("Compilación", "Build system")</span><span class="pfc-stack__tech">GCC (-m32) · LD (linker.ld) · Make (Makefile)</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">04 · @LangService.Get("Entorno", "Environment")</span><span class="pfc-stack__tech">QEMU · GDB · Ubuntu (WSL2)</span></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section__label">@LangService.Get("Versión 1.0", "Version 1.0")</div>
         <h2 class="section__title">@LangService.Get("Hoja de ruta", "Roadmap")</h2>
         <div class="pfc-stack">
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">01 · @LangService.Get("Aprender", "Learning")</span><span class="pfc-stack__tech">@LangService.Get("Entender el funcionamiento interno de un sistema operativo a bajo nivel", "Understanding the internal low-level workings of an operating system")</span></div>
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">02 · @LangService.Get("Aprender", "Learning")</span><span class="pfc-stack__tech">@LangService.Get("Aprender el lenguaje basico de C y ensamblador", "Learning the fundamentals of C and Assembly")</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">01 · @LangService.Get("Completado", "Completed")</span><span class="pfc-stack__tech">@LangService.Get("Salto a C (32 bits) + escribir en pantalla con colores (VGA 0xB8000)", "Jump to 32-bit C + colored screen output (VGA 0xB8000)")</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">02 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Teclado completo + Shell con comandos en RAM (mkdir, touch, tree volátiles)", "Full keyboard driver + Shell with in-RAM commands (volatile mkdir, touch, tree)")</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">03 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Paginación + kmalloc + Disco duro real (archivos persistentes)", "Paging + kmalloc + Real hard disk driver (persistent files)")</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">04 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Driver de red (RTL8139) + DHCP + ping a internet", "Network driver (RTL8139) + DHCP + internet ping")</span></div>
+            <div class="pfc-stack__item"><span class="pfc-stack__layer">05 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("DNS + TCP/HTTP básico + Sistema completo integrado", "DNS + basic TCP/HTTP + fully integrated system")</span></div>
         </div>
     </section>
 

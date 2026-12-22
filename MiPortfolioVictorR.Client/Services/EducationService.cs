@@ -73,6 +73,8 @@ namespace MiPortfolioVictorR.Client.Services
             new Course { Name = "Curso de Iniciación al Desarrollo con IA. Versión 4",              NameEn = "Introduction to AI Development Course",                       Platform = "Big School",  Url= "archivos/BigData_Desarrollo_Con_IA_Version4.pdf"},
 
             // Anthropic
+            new Course { Name = "Claude Code in Action", Date = new DateOnly(2026, 12, 22), CertificateCode = "1064f2fa6f39ef2466efb2d5fcbf62e7", Platform = "Anthropic", Url = "archivos/claude-academy-badge-claude-code-in-action.pdf" },
+            new Course { Name = "Certificate of completion: Claude Code 101", Date = new DateOnly(2026, 12, 22), CertificateCode = "daad85c29cf37c53472c9a6efb62ad27", Platform = "Anthropic", Url = "archivos/claude-academy-badge-claude-code-101.pdf" },
             new Course { Name = "Claude with Google Cloud's Vertex AI",                    Platform = "Anthropic", CertificateCode = "dkuiobpqxrhd", Url= "https://verify.skilljar.com/c/dkuiobpqxrhd" },
             new Course { Name = "Claude in Amazon Bedrock",                                Platform = "Anthropic", CertificateCode = "sokg7x5cq5uk", Url= "https://verify.skilljar.com/c/sokg7x5cq5uk" },
             new Course { Name = "Building with the Claude API",                            Platform = "Anthropic", CertificateCode = "dwvj2opty2h6", Url= "https://verify.skilljar.com/c/dwvj2opty2h6" },
@@ -86,9 +88,9 @@ namespace MiPortfolioVictorR.Client.Services
             new Course { Name = "Certificate of completion: Teaching the AI Fluency Framework", Platform = "Anthropic", CertificateCode = "od3rmxzceuun", Url= "https://verify.skilljar.com/c/od3rmxzceuun" },
             new Course { Name = "Certificate of completion: AI Fluency for students",      Platform = "Anthropic", CertificateCode = "y7m6cx8gscu8", Url="https://verify.skilljar.com/c/y7m6cx8gscu8" },
             new Course { Name = "Certificate of completion: AI Fluency for educators",     Platform = "Anthropic", CertificateCode = "ghw276ehbf7q", Url= "https://verify.skilljar.com/c/ghw276ehbf7q" },
-            new Course { Name = "Claude Code in Action",                                   Platform = "Anthropic", CertificateCode = "9z9oqgo6npae", Url= "https://verify.skilljar.com/c/ghw276ehbf7q" },
+            new Course { Name = "Claude Code in Action", Date = new DateOnly(2026, 4, 23), Platform = "Anthropic", CertificateCode = "9z9oqgo6npae", Url= "https://verify.skilljar.com/c/9z9oqgo6npae" },
             new Course { Name = "Certificate of completion: Introduction to Claude Cowork", Platform = "Anthropic", CertificateCode = "gypqcghet2ao", Url= "https://verify.skilljar.com/c/gypqcghet2ao" },
-            new Course { Name = "Certificate of completion: Claude code 101",              Platform = "Anthropic", CertificateCode = "uvqdto95pcud", Url= "https://verify.skilljar.com/c/uvqdto95pcud" },
+            new Course { Name = "Certificate of completion: Claude code 101", Date = new DateOnly(2026, 4, 23), Platform = "Anthropic", CertificateCode = "uvqdto95pcud", Url= "https://verify.skilljar.com/c/uvqdto95pcud" },
             new Course { Name = "Certificate of completion: Claude 101",                   Platform = "Anthropic", CertificateCode = "e5y2kpn3teyi", Url= "https://verify.skilljar.com/c/uvqdto95pcud" },
 
             // Midudev

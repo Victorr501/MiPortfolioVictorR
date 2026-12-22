@@ -129,6 +129,10 @@
                         <div class="course-item">
                             <div class="course-item__left">
                                 <span class="course-item__name">@LangService.Get(course.Name, course.NameEn)</span>
+                                @if (course.Date is { } date)
+                                {
+                                    <time class="course-item__date" datetime="@date.ToString("yyyy-MM-dd")">@LangService.Get("Fecha", "Date"): @date.ToString("dd/MM/yyyy")</time>
+                                }
                                 @if (!string.IsNullOrEmpty(course.CertificateCode))
                                 {
                                     <span class="course-item__code">@course.CertificateCode</span>

@@ -31,6 +31,14 @@ namespace MiPortfolioVictorR.Client.Services
                 Description = "Hoy hemos creado y configurado el entorno de desarrollo para optimizar el flujo de trabajo utilizando WSL2 integrado con Visual Studio Code. Para el toolchain en Ubuntu hemos instalado los paquetes build-essential, nasm, qemu-system-x86, make, gdb y gcc-multilib",
                 DescriptionEn = "Today we set up and configured the development environment to streamline the workflow using WSL2 integrated with Visual Studio Code. For the Ubuntu toolchain, we installed build-essential, nasm, qemu-system-x86, make, gdb, and gcc-multilib."
             },
+            new PfcUpdate
+            {
+                Date = new DateOnly(2026, 12, 17),
+                Title = "Hito v0.2: Modo Protegido (32 bits) y Kernel en C",
+                TitleEn = "Milestone v0.2: Protected Mode (32-bit) and C Kernel",
+                Description = "Implementado el salto de 16 a 32 bits en boot.asm (A20, GDT, CR0 y far jump), la carga del kernel desde disco (int 0x13), el puente kernel_entry.asm y el driver VGA modular (vga.h/vga.c). Se configuró el enlazado con linker.ld y Makefile, logrando arrancar un kernel en C en QEMU con pantalla limpia y salida en color.",
+                DescriptionEn = "Implemented the 16-bit to 32-bit switch in boot.asm (A20, GDT, CR0, and far jump), disk kernel loading (int 0x13), the kernel_entry.asm bridge, and the modular VGA driver (vga.h/vga.c). Configured linking with linker.ld and Makefile, successfully booting a C kernel in QEMU with a cleared screen and colored text output."
+            },
 
         ];
     }
