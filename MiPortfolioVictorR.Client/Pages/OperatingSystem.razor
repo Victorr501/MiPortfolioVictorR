@@ -14,7 +14,7 @@
     <section class="pfc-hero">
         <div class="pfc-hero__meta">
             <span class="badge-wood">@LangService.Get("Proyecto personal", "Personal project")</span>
-            <span class="badge-wood">@LangService.Get("v0.2 · En desarrollo", "v0.2 · In development")</span>
+            <span class="badge-wood">@LangService.Get("v0.4 · En desarrollo", "v0.4 · In development")</span>
         </div>
         <h1 class="pfc-hero__title">@LangService.Get("Sistema operativo (OS)", "Operating system (OS)")</h1>
         <p class="pfc-hero__desc">@LangService.Get("Este proyecto nace de la necesidad de entender realmente cómo funciona un sistema operativo por dentro y llegar a una de las capas más bajas del desarrollo de software, construyéndolo desde cero en arquitectura x86 de 32 bits (Ensamblador y C freestanding).", "This project was born out of the need to truly understand how an operating system works under the hood and to dive into one of the lowest layers of software development, building it from scratch on 32-bit x86 architecture (Assembly and freestanding C).")</p>
@@ -58,19 +58,11 @@
             <div class="pfc-stack__item"><span class="pfc-stack__layer">04 · @LangService.Get("Entorno", "Environment")</span><span class="pfc-stack__tech">QEMU · GDB · Ubuntu (WSL2)</span></div>
         </div>
     </section>
+</div>
 
-    <section class="section">
-        <div class="section__label">@LangService.Get("Versión 1.0", "Version 1.0")</div>
-        <h2 class="section__title">@LangService.Get("Hoja de ruta", "Roadmap")</h2>
-        <div class="pfc-stack">
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">01 · @LangService.Get("Completado", "Completed")</span><span class="pfc-stack__tech">@LangService.Get("Salto a C (32 bits) + escribir en pantalla con colores (VGA 0xB8000)", "Jump to 32-bit C + colored screen output (VGA 0xB8000)")</span></div>
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">02 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Teclado completo + Shell con comandos en RAM (mkdir, touch, tree volátiles)", "Full keyboard driver + Shell with in-RAM commands (volatile mkdir, touch, tree)")</span></div>
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">03 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Paginación + kmalloc + Disco duro real (archivos persistentes)", "Paging + kmalloc + Real hard disk driver (persistent files)")</span></div>
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">04 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("Driver de red (RTL8139) + DHCP + ping a internet", "Network driver (RTL8139) + DHCP + internet ping")</span></div>
-            <div class="pfc-stack__item"><span class="pfc-stack__layer">05 · @LangService.Get("Pendiente", "Pending")</span><span class="pfc-stack__tech">@LangService.Get("DNS + TCP/HTTP básico + Sistema completo integrado", "DNS + basic TCP/HTTP + fully integrated system")</span></div>
-        </div>
-    </section>
+<OsRoadmap />
 
+<div class="page-container">
     <section class="section">
         <div class="section__label">@LangService.Get("Diario de desarrollo", "Development diary")</div>
         <h2 class="section__title">@LangService.Get("Actualizaciones", "Updates")</h2>

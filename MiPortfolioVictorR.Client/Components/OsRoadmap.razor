@@ -1,0 +1,79 @@
+@inject LanguageService LangService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<section class="os-roadmap" aria-labelledby="os-roadmap-title" @ref="_root">
+    <div class="os-roadmap__head">
+        <div>
+            <div class="section__label">@LangService.Get("Camino a la v1.0", "The road to v1.0")</div>
+            <h2 class="section__title" id="os-roadmap-title">@LangService.Get("Hoja de ruta", "Roadmap")</h2>
+        </div>
+        <div class="os-roadmap__nav">
+            <button type="button" data-step="-1" aria-label="@LangService.Get("Ver versiones anteriores", "See earlier versions")"><ArrowIcon Direction="left" /></button>
+            <button type="button" data-step="1" aria-label="@LangService.Get("Ver versiones siguientes", "See later versions")"><ArrowIcon /></button>
+        </div>
+    </div>
+
+    <div class="os-roadmap__track" tabindex="0" role="region" aria-labelledby="os-roadmap-title">
+        <ol class="os-roadmap__list">
+            @for (var i = 0; i < _stops.Count; i++)
+            {
+                var stop = _stops[i];
+                <li class="os-stop @(stop.IsDone ? "os-stop--done" : "")" data-current="@(i == _current ? "true" : null)">
+                    <div class="os-stop__media">
+                        @if (stop.Image is not null)
+                        {
+                            <img src="@stop.Image" draggable="false" alt="@LangService.Get($"Captura de OS {stop.Version}: {stop.Title}", $"Screenshot of OS {stop.Version}: {stop.TitleEn}")" />
+                        }
+                        else
+                        {
+                            <span class="os-stop__placeholder" aria-hidden="true">@(stop.Version ?? ">_")</span>
+                        }
+                    </div>
+                    <div class="os-stop__marker">
+                        @if (stop.Version is not null)
+                        {
+                            <strong>@stop.Version</strong>
+                        }
+                        @if (stop.Date is { } date)
+                        {
+                            <time datetime="@date.ToString("yyyy-MM-dd")">@date.ToString("dd/MM/yyyy")</time>
+                        }
+                        else
+                        {
+                            <span>@(i == _current + 1 ? LangService.Get("Siguiente", "Up next") : LangService.Get("Pendiente", "Pending"))</span>
+                        }
+                    </div>
+                    <h3 class="os-stop__title">@LangService.Get(stop.Title, stop.TitleEn)</h3>
+                    <p class="os-stop__summary">@LangService.Get(stop.Summary, stop.SummaryEn)</p>
+                </li>
+            }
+        </ol>
+    </div>
+</section>
+
+@code {
+    private readonly List<RoadmapStop> _stops = OperatingSystemRoadmap.GetStops();
+    private int _current;
+    private ElementReference _root;
+    private IJSObjectReference? _module;
+
+    protected override void OnInitialized()
+    {
+        _current = _stops.FindLastIndex(stop => stop.IsDone);
+        LangService.OnLanguageChanged += StateHasChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/os-roadmap.js");
+        await _module.InvokeVoidAsync("init", _root);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        LangService.OnLanguageChanged -= StateHasChanged;
+        if (_module is not null) await _module.DisposeAsync();
+    }
+}

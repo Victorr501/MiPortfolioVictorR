@@ -39,7 +39,14 @@ namespace MiPortfolioVictorR.Client.Services
                 Description = "Implementado el salto de 16 a 32 bits en boot.asm (A20, GDT, CR0 y far jump), la carga del kernel desde disco (int 0x13), el puente kernel_entry.asm y el driver VGA modular (vga.h/vga.c). Se configuró el enlazado con linker.ld y Makefile, logrando arrancar un kernel en C en QEMU con pantalla limpia y salida en color.",
                 DescriptionEn = "Implemented the 16-bit to 32-bit switch in boot.asm (A20, GDT, CR0, and far jump), disk kernel loading (int 0x13), the kernel_entry.asm bridge, and the modular VGA driver (vga.h/vga.c). Configured linking with linker.ld and Makefile, successfully booting a C kernel in QEMU with a cleared screen and colored text output."
             },
-
+            new PfcUpdate
+            {
+                Date = new DateOnly(2026, 12, 25),
+                Title = "Hito v0.4: Sistema de archivos en RAM",
+                TitleEn = "Milestone v0.4: In-RAM file system",
+                Description = "Implementado un sistema de archivos jerárquico en memoria (src/kernel/fs/) para crear, leer, escribir, borrar, navegar entre carpetas y mostrar el árbol, con una demostración al arrancar. Durante el desarrollo se resolvieron dos problemas: el bootloader ahora carga todos los sectores del kernel mediante LBA en lugar de dos fijos, y kernel_entry.asm pone a cero la sección .bss antes de llamar a kernel_main.",
+                DescriptionEn = "Implemented a hierarchical in-memory file system (src/kernel/fs/) to create, read, write, delete, navigate between folders and display the tree, with a demo at boot. Two problems were solved along the way: the bootloader now loads every kernel sector through LBA instead of a fixed two, and kernel_entry.asm clears the .bss section before calling kernel_main."
+            },
         ];
     }
 }

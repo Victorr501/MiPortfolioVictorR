@@ -49,6 +49,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .navbar__dropdown-toggle { display: flex; border: 0; background: transparent; color: #d6d6d8; }
 .navbar__dropdown-toggle:hover, .navbar__dropdown-toggle[aria-expanded="true"] { background: #38383a; box-shadow: none; }
 .navbar__dropdown-menu { top: calc(100% + .6rem); background: #202022; border-color: #444; box-shadow: 0 16px 40px #0009; }
+/* Puente invisible: evita que el menú se cierre al cruzar el hueco entre el botón y la lista. */
+@media (min-width: 1101px) {
+    .navbar__dropdown-menu::before { content: ''; position: absolute; bottom: 100%; left: -1px; right: -1px; height: calc(.6rem + 2px); }
+}
 .navbar__separator { background: #48484a; }
 .navbar__lang { margin: 0 .45rem; }
 .navbar__toggle { border: 1px solid #414143; border-radius: 50%; width: 46px; height: 46px; align-items: center; justify-content: center; }
@@ -149,6 +153,34 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-footer__title { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.05em; }
 .contact-footer__item { color: #dedee0; }
 .loading-progress circle:last-child { stroke: #eee; }
+/* Hoja de ruta de OS: franja horizontal a todo el ancho */
+.os-roadmap { --gutter: max(clamp(1rem, 4vw, 3rem), calc((100vw - var(--max-width)) / 2 + clamp(1rem, 4vw, 3rem))); padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); background: #151517; border-block: 1px solid #2a2a2c; }
+.os-roadmap__head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; padding-inline: var(--gutter); margin-bottom: 2.5rem; }
+.os-roadmap__head .section__title { margin-bottom: 0; }
+.os-roadmap__nav { display: flex; gap: .6rem; }
+.os-roadmap__nav button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid #55555a; border-radius: 50%; background: #262628; color: #fff; cursor: pointer; transition: background .2s, opacity .2s; }
+.os-roadmap__nav button:hover:not(:disabled) { background: #3a3a3d; }
+.os-roadmap__nav button:disabled { opacity: .35; cursor: default; }
+.os-roadmap__track { position: relative; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: #55555a transparent; cursor: grab; }
+.os-roadmap__track:focus-visible { outline-offset: -3px; }
+.os-roadmap__track--dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+.os-roadmap__list { display: flex; width: max-content; min-width: 100%; margin: 0; padding: 0 0 2rem; list-style: none; }
+.os-roadmap__list::before, .os-roadmap__list::after { content: ''; flex: none; width: var(--gutter); }
+.os-stop { flex: none; width: min(580px, 82vw); padding-right: clamp(1.25rem, 3vw, 2.5rem); scroll-snap-align: start; }
+.os-stop__media { display: grid; place-items: center; aspect-ratio: 728 / 464; overflow: hidden; border: 1px dashed #3d3d40; border-radius: 14px; }
+.os-stop--done .os-stop__media { border: 1px solid #444447; background: #000; }
+.os-stop__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.os-stop__placeholder { color: #48484b; font: 400 clamp(2.5rem, 6vw, 4.5rem)/1 Consolas, "Courier New", monospace; }
+.os-stop--done .os-stop__placeholder { color: #55ff55; }
+.os-stop__marker { position: relative; display: flex; align-items: baseline; gap: .75rem; margin: 1.6rem 0 1.1rem; padding-top: 1.6rem; color: var(--color-text-muted); font-size: .85rem; }
+.os-stop__marker::before { content: ''; position: absolute; top: 0; left: 0; right: calc(-1 * clamp(1.25rem, 3vw, 2.5rem)); border-top: 2px dashed #48484b; }
+.os-stop:last-child .os-stop__marker::before { right: 0; }
+.os-stop--done .os-stop__marker::before { border-top: 2px solid #d3d3d3; }
+.os-stop__marker::after { content: ''; position: absolute; top: -6px; left: 0; width: 14px; height: 14px; border: 2px solid #77777b; border-radius: 50%; background: #151517; }
+.os-stop--done .os-stop__marker::after { border-color: #fff; background: #fff; }
+.os-stop__marker strong { color: #fff; font-size: 1.05rem; }
+.os-stop__title { margin: 0 0 .5rem; color: var(--color-text); font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; }
+.os-stop__summary { max-width: 52ch; margin: 0; color: var(--color-text-muted); font-size: .95rem; line-height: 1.65; }
 @media (max-width: 1100px) {
     .navbar__links { border-radius: 18px; background: #202022; border: 1px solid #444; padding: 1rem; }
     .navbar__links--open { display: flex; }
