@@ -1,5 +1,5 @@
-// Controles del reproductor de vídeo. chapters: [{ start, label }] ordenados por tiempo.
-export function init(root, chapters) {
+// Controles del reproductor de vídeo. Los capítulos se leen de los elementos [data-chapter], ordenados por tiempo.
+export function init(root) {
     const video = root?.querySelector('video');
     if (!video) return;
 
@@ -8,7 +8,7 @@ export function init(root, chapters) {
     const tooltip = root.querySelector('.video-player__tooltip');
     const elapsed = root.querySelector('[data-elapsed]');
     const duration = root.querySelector('[data-duration]');
-    const chapterLabel = root.querySelector('[data-chapter]');
+    const chapters = [...root.querySelectorAll('[data-chapter]')].map(label => ({ start: Number(label.dataset.chapter), label }));
     const more = root.querySelector('.video-player__more');
     const rates = root.querySelectorAll('[data-rate]');
 
@@ -25,7 +25,8 @@ export function init(root, chapters) {
         range.setAttribute('aria-valuetext', `${format(video.currentTime)} / ${format(video.duration)}`);
         elapsed.textContent = format(video.currentTime);
         duration.textContent = format(video.duration);
-        chapterLabel.textContent = chapters[chapterIndex()]?.label ?? '';
+        const index = chapterIndex();
+        chapters.forEach((chapter, i) => { chapter.label.hidden = i !== index; });
         root.dataset.state = video.ended ? 'ended' : video.paused ? 'paused' : 'playing';
     };
     ['loadedmetadata', 'timeupdate', 'seeking', 'play', 'pause', 'ended'].forEach(name => video.addEventListener(name, update));
@@ -39,6 +40,7 @@ export function init(root, chapters) {
     };
     ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(name => root.addEventListener(name, wake));
     video.addEventListener('play', wake);
+    video.addEventListener('volumechange', () => root.toggleAttribute('data-muted', video.muted));
 
     const toggle = () => video.paused ? video.play().catch(() => { }) : video.pause();
     const toggleFullscreen = () => {
@@ -49,6 +51,7 @@ export function init(root, chapters) {
     const actions = {
         toggle,
         fullscreen: toggleFullscreen,
+        mute: () => { video.muted = !video.muted; },
         previous: () => {
             const index = chapterIndex();
             const start = chapters[index]?.start ?? 0;

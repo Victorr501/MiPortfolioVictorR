@@ -7,7 +7,12 @@
     <video class="video-player__video" src="@Src" poster="@Poster" preload="metadata" playsinline aria-label="@Title"></video>
     <div class="video-player__controls">
         <div class="video-player__info">
-            <p class="video-player__title">@Title <span data-chapter></span></p>
+            <p class="video-player__title">@Title@(" ")
+                @foreach (var chapter in Chapters)
+                {
+                    <span data-chapter="@chapter.Start.ToString(System.Globalization.CultureInfo.InvariantCulture)" hidden>@LangService.Get(chapter.Label, chapter.LabelEn ?? chapter.Label)</span>
+                }
+            </p>
             <p class="video-player__time"><span data-elapsed>0:00</span> / <span data-duration>0:00</span></p>
         </div>
         <div class="video-player__progress">
@@ -28,6 +33,13 @@
                 }
             </div>
             <div>
+                @if (HasSound)
+                {
+                    <button type="button" data-action="mute">
+                        <span class="video-player__when-sound"><img src="images/player/volume.svg" alt="@LangService.Get("Silenciar", "Mute")" /></span>
+                        <span class="video-player__when-muted"><img src="images/player/volume-mute.svg" alt="@LangService.Get("Activar sonido", "Unmute")" /></span>
+                    </button>
+                }
                 <button type="button" data-action="fullscreen">
                     <span class="video-player__when-windowed"><img src="images/player/fullscreen.svg" alt="@LangService.Get("Pantalla completa", "Full screen")" /></span>
                     <span class="video-player__when-fullscreen"><img src="images/player/exit-fullscreen.svg" alt="@LangService.Get("Salir de pantalla completa", "Exit full screen")" /></span>
@@ -47,11 +59,12 @@
 
 @code {
     /// <summary>Punto del vídeo al que saltan los botones anterior y siguiente.</summary>
-    public record Chapter(double Start, string Label);
+    public record Chapter(double Start, string Label, string? LabelEn = null);
 
     [Parameter, EditorRequired] public string Src { get; set; } = string.Empty;
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
     [Parameter] public string? Poster { get; set; }
+    [Parameter] public bool HasSound { get; set; }
     [Parameter] public IReadOnlyList<Chapter> Chapters { get; set; } = [];
 
     private ElementReference _root;
@@ -63,7 +76,7 @@
     {
         if (!firstRender) return;
         _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/video-player.js");
-        await _module.InvokeVoidAsync("init", _root, Chapters);
+        await _module.InvokeVoidAsync("init", _root);
     }
 
     public async ValueTask DisposeAsync()

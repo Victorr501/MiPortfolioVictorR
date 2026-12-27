@@ -1,0 +1,62 @@
+@inject LanguageService LangService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<section class="section os-demos" aria-labelledby="os-demos-title" @ref="_root">
+    <div class="os-demos__head">
+        <div>
+            <div class="section__label">@LangService.Get("Demos en vídeo", "Video demos")</div>
+            <h2 class="section__title" id="os-demos-title">@LangService.Get("El sistema en funcionamiento", "The system in action")</h2>
+        </div>
+        <div class="os-roadmap__nav">
+            <button type="button" data-step="-1" aria-label="@LangService.Get("Ver la demo anterior", "See the previous demo")"><ArrowIcon Direction="left" /></button>
+            <button type="button" data-step="1" aria-label="@LangService.Get("Ver la demo siguiente", "See the next demo")"><ArrowIcon /></button>
+        </div>
+    </div>
+    <ul class="os-demos__track">
+        @foreach (var demo in _demos)
+        {
+            <li class="os-demo" @key="demo.Version">
+                <VideoPlayer Src="@($"videos/os-{demo.Version}.mp4")" Poster="@($"images/os-{demo.Version}-demo.jpg")" Title="@($"OS {demo.Version}")" HasSound="demo.HasSound" Chapters="demo.Chapters" />
+                <h3 class="os-stop__title">@demo.Version · @LangService.Get(demo.Title, demo.TitleEn)</h3>
+                <p class="os-stop__summary">@LangService.Get(demo.Description, demo.DescriptionEn)</p>
+            </li>
+        }
+    </ul>
+</section>
+
+@code {
+    private record Demo(string Version, bool HasSound, string Title, string TitleEn, string Description, string DescriptionEn, VideoPlayer.Chapter[] Chapters);
+
+    // De la más antigua a la más reciente; el carrusel se abre en la última.
+    // Cada demo usa videos/os-{versión}.mp4 e images/os-{versión}-demo.jpg. Los capítulos indican el segundo en que empiezan.
+    private static readonly Demo[] _demos =
+    [
+        new("v0.5", false, "La shell", "The shell",
+            "Una sesión real en QEMU: crear una carpeta, escribir un archivo, leerlo, borrarlo y ver el árbol. El vídeo no tiene sonido.",
+            "A real session in QEMU: creating a folder, writing a file, reading it, deleting it and viewing the tree. The video has no sound.",
+            [new(0, "help"), new(13, "mkdir"), new(53, "touch"), new(64, "write"), new(94, "cat"), new(101, "rm"), new(112, "tree")]),
+        new("v0.6", true, "Disco persistente y memoria protegida", "Persistent disk and protected memory",
+            "Los archivos siguen ahí después de reiniciar. También se ve qué ocurre al arrancar sin disco y cómo el kernel detecta un fallo de página y un desbordamiento de pila.",
+            "Files are still there after a reboot. It also shows what happens when booting without a disk, and how the kernel detects a page fault and a stack overflow.",
+            [new(0, "mkdir"), new(5, "write"), new(14, "reinicio", "reboot"), new(23.2, "sync"), new(27.2, "format"), new(33.5, "disk.img"), new(43.5, "sin disco", "no disk"), new(54.5, "fallo de página", "page fault"), new(67, "doble fallo", "double fault")]),
+    ];
+
+    private ElementReference _root;
+    private IJSObjectReference? _module;
+
+    protected override void OnInitialized() => LangService.OnLanguageChanged += StateHasChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/os-demos.js");
+        await _module.InvokeVoidAsync("init", _root);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        LangService.OnLanguageChanged -= StateHasChanged;
+        if (_module is not null) await _module.DisposeAsync();
+    }
+}

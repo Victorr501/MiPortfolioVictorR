@@ -49,10 +49,13 @@ namespace MiPortfolioVictorR.Client.Services
             },
             new RoadmapStop
             {
+                Version = "v0.6",
+                Date = new DateOnly(2026, 12, 28),
+                Image = "images/os-v0.6.png",
                 Title = "Memoria y disco real",
                 TitleEn = "Memory and real disk",
-                Summary = "Paginación, kmalloc y archivos persistentes en disco, con DMA y la base de la multiprogramación.",
-                SummaryEn = "Paging, kmalloc and persistent files on disk, with DMA and the groundwork for multiprogramming."
+                Summary = "Los archivos ya sobreviven a un reinicio: se guardan en un disco ATA con DMA. Además, el kernel gestiona la memoria con paginación y kmalloc, y tiene lista la base de la multiprogramación.",
+                SummaryEn = "Files now survive a reboot: they are stored on an ATA disk with DMA. The kernel also manages memory with paging and kmalloc, and has the groundwork for multiprogramming in place."
             },
             new RoadmapStop
             {

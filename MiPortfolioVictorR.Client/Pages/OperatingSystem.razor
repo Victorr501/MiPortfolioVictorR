@@ -14,7 +14,7 @@
     <section class="pfc-hero">
         <div class="pfc-hero__meta">
             <span class="badge-wood">@LangService.Get("Proyecto personal", "Personal project")</span>
-            <span class="badge-wood">@LangService.Get("v0.5 · En desarrollo", "v0.5 · In development")</span>
+            <span class="badge-wood">@LangService.Get("v0.6 · En desarrollo", "v0.6 · In development")</span>
         </div>
         <h1 class="pfc-hero__title">@LangService.Get("Sistema operativo (OS)", "Operating system (OS)")</h1>
         <p class="pfc-hero__desc">@LangService.Get("Este proyecto nace de la necesidad de entender realmente cómo funciona un sistema operativo por dentro y llegar a una de las capas más bajas del desarrollo de software, construyéndolo desde cero en arquitectura x86 de 32 bits (Ensamblador y C freestanding).", "This project was born out of the need to truly understand how an operating system works under the hood and to dive into one of the lowest layers of software development, building it from scratch on 32-bit x86 architecture (Assembly and freestanding C).")</p>
@@ -62,12 +62,7 @@
 <OsRoadmap />
 
 <div class="page-container">
-    <section class="section">
-        <div class="section__label">@LangService.Get("Demo de la v0.5", "v0.5 demo")</div>
-        <h2 class="section__title">@LangService.Get("La shell en funcionamiento", "The shell in action")</h2>
-        <p class="os-demo__desc">@LangService.Get("Una sesión real en QEMU: crear una carpeta, escribir un archivo, leerlo, borrarlo y ver el árbol. El vídeo no tiene sonido.", "A real session in QEMU: creating a folder, writing a file, reading it, deleting it and viewing the tree. The video has no sound.")</p>
-        <VideoPlayer Src="videos/os-v0.5.mp4" Poster="images/os-v0.5-demo.jpg" Title="OS v0.5" Chapters="_demoChapters" />
-    </section>
+    <OsDemos />
 
     <section class="section">
         <div class="section__label">@LangService.Get("Diario de desarrollo", "Development diary")</div>
@@ -107,12 +102,6 @@
 
 @code {
     private int _updatesPage = 1;
-
-    // Segundo del vídeo en el que empieza cada comando.
-    private static readonly VideoPlayer.Chapter[] _demoChapters =
-    [
-        new(0, "help"), new(13, "mkdir"), new(53, "touch"), new(64, "write"), new(94, "cat"), new(101, "rm"), new(112, "tree")
-    ];
 
     protected override void OnInitialized() => LangService.OnLanguageChanged += StateHasChanged;
 

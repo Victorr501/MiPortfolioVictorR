@@ -55,6 +55,14 @@ namespace MiPortfolioVictorR.Client.Services
                 Description = "Implementado el driver de teclado: la IRQ1 lee los scancodes del puerto 0x60, los traduce a ASCII (con Shift y Bloq Mayús) y los guarda en un búfer circular que descarta teclas si se llena; mientras no hay nada que leer, la CPU espera con hlt. El driver VGA ahora permite borrar con retroceso y mueve el cursor de hardware. Sobre esa base funciona la shell, que separa cada línea en comando y argumentos y se conecta al sistema de archivos en RAM: help, clear, ls, cd, pwd, tree, mkdir, touch, write, cat y rm.",
                 DescriptionEn = "Implemented the keyboard driver: IRQ1 reads scancodes from port 0x60, translates them to ASCII (with Shift and Caps Lock) and stores them in a circular buffer that drops keys when full; while there is nothing to read, the CPU waits with hlt. The VGA driver now supports backspace and moves the hardware cursor. The shell runs on top of this, splitting each line into a command and arguments and connecting to the in-RAM file system: help, clear, ls, cd, pwd, tree, mkdir, touch, write, cat and rm."
             },
+            new PfcUpdate
+            {
+                Date = new DateOnly(2026, 12, 28),
+                Title = "Hito v0.6: Paginación, kmalloc y disco persistente",
+                TitleEn = "Milestone v0.6: Paging, kmalloc and persistent disk",
+                Description = "El kernel reparte la RAM en marcos de 4 KiB, activa la paginación y ofrece kmalloc y kfree. Un driver ATA con DMA (o PIO si no está disponible) guarda carpetas y archivos en disk.img, y la shell suma los comandos sync y format. Para que un corte no mezcle versiones de un archivo, el contenido nuevo se escribe en bloques libres y solo después se cambia el inodo; y un disco con otros datos nunca se formatea sin confirmación. También se detectan los desbordamientos de pila: una página sin mapear los delata y el doble fallo se atiende con su propia TSS y su propia pila. Quedan preparados el cambio de contexto y el paso a anillo 3, aunque todavía no los usa ningún programa.",
+                DescriptionEn = "The kernel splits RAM into 4 KiB frames, enables paging and provides kmalloc and kfree. An ATA driver with DMA (or PIO when unavailable) stores folders and files in disk.img, and the shell gains the sync and format commands. To keep a power cut from mixing versions of a file, new content is written to free blocks and only then is the inode switched; and a disk holding other data is never formatted without confirmation. Stack overflows are detected too: an unmapped page exposes them, and the double fault is handled with its own TSS and its own stack. Context switching and the move to ring 3 are in place, although no program uses them yet."
+            },
         ];
     }
 }
