@@ -39,10 +39,13 @@ namespace MiPortfolioVictorR.Client.Services
             },
             new RoadmapStop
             {
+                Version = "v0.5",
+                Date = new DateOnly(2026, 12, 27),
+                Image = "images/os-v0.5.png",
                 Title = "Teclado y shell",
                 TitleEn = "Keyboard and shell",
-                Summary = "Driver de teclado con búfer circular y comandos para manejar los archivos en RAM.",
-                SummaryEn = "Keyboard driver with a circular buffer, plus commands to manage the files in RAM."
+                Summary = "Ya se puede escribir en el sistema: driver de teclado PS/2 con búfer circular y una shell con 11 comandos para navegar por los archivos en RAM, crearlos, leerlos y borrarlos.",
+                SummaryEn = "You can now type into the system: a PS/2 keyboard driver with a circular buffer, and a shell with 11 commands to navigate, create, read and delete the files in RAM."
             },
             new RoadmapStop
             {

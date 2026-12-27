@@ -47,6 +47,14 @@ namespace MiPortfolioVictorR.Client.Services
                 Description = "Implementado un sistema de archivos jerárquico en memoria (src/kernel/fs/) para crear, leer, escribir, borrar, navegar entre carpetas y mostrar el árbol, con una demostración al arrancar. Durante el desarrollo se resolvieron dos problemas: el bootloader ahora carga todos los sectores del kernel mediante LBA en lugar de dos fijos, y kernel_entry.asm pone a cero la sección .bss antes de llamar a kernel_main.",
                 DescriptionEn = "Implemented a hierarchical in-memory file system (src/kernel/fs/) to create, read, write, delete, navigate between folders and display the tree, with a demo at boot. Two problems were solved along the way: the bootloader now loads every kernel sector through LBA instead of a fixed two, and kernel_entry.asm clears the .bss section before calling kernel_main."
             },
+            new PfcUpdate
+            {
+                Date = new DateOnly(2026, 12, 27),
+                Title = "Hito v0.5: Teclado PS/2 y shell interactiva",
+                TitleEn = "Milestone v0.5: PS/2 keyboard and interactive shell",
+                Description = "Implementado el driver de teclado: la IRQ1 lee los scancodes del puerto 0x60, los traduce a ASCII (con Shift y Bloq Mayús) y los guarda en un búfer circular que descarta teclas si se llena; mientras no hay nada que leer, la CPU espera con hlt. El driver VGA ahora permite borrar con retroceso y mueve el cursor de hardware. Sobre esa base funciona la shell, que separa cada línea en comando y argumentos y se conecta al sistema de archivos en RAM: help, clear, ls, cd, pwd, tree, mkdir, touch, write, cat y rm.",
+                DescriptionEn = "Implemented the keyboard driver: IRQ1 reads scancodes from port 0x60, translates them to ASCII (with Shift and Caps Lock) and stores them in a circular buffer that drops keys when full; while there is nothing to read, the CPU waits with hlt. The VGA driver now supports backspace and moves the hardware cursor. The shell runs on top of this, splitting each line into a command and arguments and connecting to the in-RAM file system: help, clear, ls, cd, pwd, tree, mkdir, touch, write, cat and rm."
+            },
         ];
     }
 }

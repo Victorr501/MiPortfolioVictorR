@@ -1,0 +1,74 @@
+@inject LanguageService LangService
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+@* El estado (reproducción, progreso, menú) lo lleva js/video-player.js; aquí solo se pintan los textos y el marcado. *@
+<div class="video-player" data-state="paused" @ref="_root">
+    <video class="video-player__video" src="@Src" poster="@Poster" preload="metadata" playsinline aria-label="@Title"></video>
+    <div class="video-player__controls">
+        <div class="video-player__info">
+            <p class="video-player__title">@Title <span data-chapter></span></p>
+            <p class="video-player__time"><span data-elapsed>0:00</span> / <span data-duration>0:00</span></p>
+        </div>
+        <div class="video-player__progress">
+            <input type="range" min="0" max="100" step="0.1" aria-label="@LangService.Get("Posición del vídeo", "Video position")" />
+            <span class="video-player__tooltip" aria-hidden="true" hidden></span>
+        </div>
+        <div class="video-player__buttons">
+            <div>
+                <button type="button" data-action="toggle">
+                    <span class="video-player__when-paused"><img src="images/player/play.svg" alt="@LangService.Get("Reproducir", "Play")" /></span>
+                    <span class="video-player__when-playing"><img src="images/player/pause.svg" alt="@LangService.Get("Pausar", "Pause")" /></span>
+                    <span class="video-player__when-ended"><img src="images/player/replay.svg" alt="@LangService.Get("Volver a ver", "Replay")" /></span>
+                </button>
+                @if (Chapters.Count > 0)
+                {
+                    <button type="button" data-action="previous"><img src="images/player/previous.svg" alt="@LangService.Get("Capítulo anterior", "Previous chapter")" /></button>
+                    <button type="button" data-action="next"><img src="images/player/next.svg" alt="@LangService.Get("Capítulo siguiente", "Next chapter")" /></button>
+                }
+            </div>
+            <div>
+                <button type="button" data-action="fullscreen">
+                    <span class="video-player__when-windowed"><img src="images/player/fullscreen.svg" alt="@LangService.Get("Pantalla completa", "Full screen")" /></span>
+                    <span class="video-player__when-fullscreen"><img src="images/player/exit-fullscreen.svg" alt="@LangService.Get("Salir de pantalla completa", "Exit full screen")" /></span>
+                </button>
+                <details class="video-player__more">
+                    <summary><img src="images/player/more.svg" alt="@LangService.Get("Velocidad de reproducción", "Playback speed")" /></summary>
+                    <div class="video-player__menu">
+                        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+                        <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+                        <button type="button" data-rate="2" aria-pressed="false">2×</button>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Punto del vídeo al que saltan los botones anterior y siguiente.</summary>
+    public record Chapter(double Start, string Label);
+
+    [Parameter, EditorRequired] public string Src { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Poster { get; set; }
+    [Parameter] public IReadOnlyList<Chapter> Chapters { get; set; } = [];
+
+    private ElementReference _root;
+    private IJSObjectReference? _module;
+
+    protected override void OnInitialized() => LangService.OnLanguageChanged += StateHasChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/video-player.js");
+        await _module.InvokeVoidAsync("init", _root, Chapters);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        LangService.OnLanguageChanged -= StateHasChanged;
+        if (_module is not null) await _module.DisposeAsync();
+    }
+}
